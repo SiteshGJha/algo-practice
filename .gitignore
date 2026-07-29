@@ -1,0 +1,4 @@
+typescript/node_modules/
+python/**/__pycache__/
+python/**/*.pyc
+.ruff_cache/

@@ -1,0 +1,7 @@
+backend/node_modules
+
+backend/dist
+
+mobile/node_modules
+
+web/node_modules

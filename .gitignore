@@ -1,4 +1,66 @@
-typescript/node_modules/
-python/**/__pycache__/
-python/**/*.pyc
+# Dependencies
+node_modules/
+**/node_modules/
+
+# Build & Compiled output
+dist/
+**/dist/
+.next/
+**/.next/
+build/
+**/build/
+out/
+**/out/
+*.tsbuildinfo
+**/*.tsbuildinfo
+
+# Environment & local secret files
+.env
+.env.local
+.env.*.local
+!.env.example
+
+# Python
+__pycache__/
+/**/__pycache__/
+*.py[cod]
+*.pyc
+.venv/
+venv/
+env/
+ENV/
+.pytest_cache/
 .ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# OS & System files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+Thumbs.db
+ehthumbs.db
+
+# IDE & Editor files
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+.idea/
+*.swp
+*.swo
+
+# Docker & Database local data volumes
+postgres_data/
+redis_data/

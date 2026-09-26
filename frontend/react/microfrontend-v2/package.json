@@ -1,0 +1,15 @@
+{
+  "name": "microfrontend-v2-monorepo",
+  "version": "2.0.0",
+  "private": true,
+  "description": "V2 Micro Frontend architecture using Qiankun and React 18",
+  "scripts": {
+    "install:all": "npm --prefix main-shell install && npm --prefix subapp-products install && npm --prefix subapp-cart install && npm --prefix subapp-auth install",
+    "build:all": "npm --prefix subapp-products run build && npm --prefix subapp-cart run build && npm --prefix subapp-auth run build && npm --prefix main-shell run build",
+    "start:shell": "npm --prefix main-shell start",
+    "start:products": "npm --prefix subapp-products start",
+    "start:cart": "npm --prefix subapp-cart start",
+    "start:auth": "npm --prefix subapp-auth start",
+    "start:all": "npm run start:products & npm run start:cart & npm run start:auth & npm run start:shell"
+  }
+}

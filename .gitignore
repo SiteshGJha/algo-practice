@@ -60,7 +60,12 @@ ehthumbs.db
 .idea/
 *.swp
 *.swo
+*tempCodeRunnerFile*
 
 # Docker & Database local data volumes
 postgres_data/
 redis_data/
+*.db
+*.db-journal
+*.sqlite
+*.sqlite3

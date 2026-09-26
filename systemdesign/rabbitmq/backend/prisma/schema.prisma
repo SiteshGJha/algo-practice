@@ -1,0 +1,99 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Notification {
+  id             String    @id
+  userId         String
+  channels       String    // JSON array of ChannelType strings
+  templateId     String
+  category       String    @default("TRANSACTIONAL")
+  priority       String    @default("NORMAL")
+  status         String    @default("PENDING")
+  dedupKey       String?
+  variables      String?   // JSON string
+  deeplink       String?
+  suppressReason String?
+  createdAt      DateTime  @default(now())
+  dispatchedAt   DateTime?
+  deliveredAt    DateTime?
+
+  @@index([userId, createdAt])
+  @@index([dedupKey])
+  @@index([status])
+}
+
+model DeliveryAttempt {
+  id               String   @id
+  notificationId   String
+  channel          String
+  provider         String
+  status           String
+  providerResponse String?
+  receipt          String?
+  attemptNumber    Int      @default(1)
+  error            String?
+  createdAt        DateTime @default(now())
+
+  @@index([notificationId])
+}
+
+model UserPreference {
+  userId                 String   @id
+  pushEnabled            Boolean  @default(true)
+  emailEnabled           Boolean  @default(true)
+  smsEnabled             Boolean  @default(true)
+  inAppEnabled           Boolean  @default(true)
+  marketingEnabled       Boolean  @default(true)
+  transactionalEnabled   Boolean  @default(true)
+  securityEnabled        Boolean  @default(true)
+  quietHoursStart        String   @default("22:00")
+  quietHoursEnd          String   @default("08:00")
+  timezone               String   @default("Asia/Kolkata")
+  locale                 String   @default("en-US")
+  frequencyCapMarketing  Int      @default(5)
+  updatedAt              DateTime @updatedAt
+}
+
+model DeviceToken {
+  id        String   @id
+  userId    String
+  deviceId  String
+  platform  String   // IOS, ANDROID, WEB
+  pushToken String
+  isActive  Boolean  @default(true)
+  updatedAt DateTime @updatedAt
+
+  @@index([userId])
+}
+
+model Template {
+  id            String   @id
+  version       Int      @default(1)
+  category      String
+  titleTemplate String
+  bodyTemplate  String
+  htmlTemplate  String?
+  locale        String   @default("en")
+  createdAt     DateTime @default(now())
+}
+
+model InAppMessage {
+  id             String   @id
+  userId         String
+  notificationId String
+  title          String
+  body           String
+  category       String
+  priority       String
+  data           String?  // JSON string
+  read           Boolean  @default(false)
+  createdAt      DateTime @default(now())
+
+  @@index([userId])
+}
